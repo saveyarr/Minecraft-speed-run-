@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minecraft Fast-Game & Speedrun Checklist</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Press Start 2P & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'monospace'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#18181b',
+            slateDark: '#1e1e1e',
+            panel: '#2b2b2b',
+            panelLight: '#373737',
+            emeraldBright: '#55FF55',
+            emeraldDark: '#3C8527',
+            emeraldShadow: '#255418',
+            goldAccent: '#FFAA00',
+            redstone: '#FF5555',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Minecraft-inspired beveled borders & pixel aesthetic */
+    body {
+      background-color: #161618;
+      background-image: 
+        radial-gradient(#27272a 1px, transparent 1px),
+        radial-gradient(#27272a 1px, #161618 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      color: #f4f4f5;
+    }
+
+    .mc-panel {
+      background-color: #2b2b2b;
+      border: 3px solid #121212;
+      box-shadow: 
+        inset 3px 3px 0px #454545,
+        inset -3px -3px 0px #1b1b1b,
+        0 6px 0 rgba(0, 0, 0, 0.45);
+    }
+
+    .mc-subpanel {
+      background-color: #1e1e1e;
+      border: 2px solid #101010;
+      box-shadow: 
+        inset 2px 2px 0px #121212,
+        inset -2px -2px 0px #333333;
+    }
+
+    .mc-btn {
+      border: 2px solid #101010;
+      box-shadow: 
+        inset 2px 2px 0px rgba(255, 255, 255, 0.25),
+        inset -2px -2px 0px rgba(0, 0, 0, 0.45);
+      transition: transform 0.08s ease, filter 0.1s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mc-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    .mc-btn:active {
+      transform: translateY(2px);
+      box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.5);
+    }
+
+    .mc-btn-green {
+      background-color: #3C8527;
+      color: #ffffff;
+      text-shadow: 1px 1px 0px #1e4213;
+    }
+
+    .mc-btn-gold {
+      background-color: #d98a00;
+      color: #18181b;
+    }
+
+    .mc-btn-red {
+      background-color: #b91c1c;
+      color: #ffffff;
+      text-shadow: 1px 1px 0px #5c0c0c;
+    }
+
+    .mc-btn-gray {
+      background-color: #4a4a4a;
+      color: #f4f4f5;
+      text-shadow: 1px 1px 0px #1f1f1f;
+    }
+
+    /* XP Bar styling */
+    .xp-bar-container {
+      background-color: #111111;
+      border: 2px solid #000000;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .xp-bar-fill {
+      background: linear-gradient(180deg, #74ff74 0%, #55FF55 45%, #3C8527 100%);
+      box-shadow: 0 0 12px rgba(85, 255, 85, 0.45);
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .xp-segments {
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent calc(10% - 2px),
+        rgba(0, 0, 0, 0.55) calc(10% - 2px),
+        rgba(0, 0, 0, 0.55) 10%
+      );
+    }
+
+    /* Custom Minecraft Checkbox */
+    .mc-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      background-color: #181818;
+      border: 2px solid #0d0d0d;
+      box-shadow: inset 2px 2px 0px #0f0f0f, inset -2px -2px 0px #383838;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .mc-checkbox:checked {
+      background-color: #3C8527;
+      box-shadow: inset 2px 2px 0px #55FF55, inset -2px -2px 0px #255418;
+    }
+
+    .mc-checkbox:checked::after {
+      content: '✔';
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: bold;
+      text-shadow: 1px 1px 0px #14300c;
+    }
+
+    .pixel-shadow {
+      text-shadow: 2px 2px 0px #000000;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #18181b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3f3f46;
+      border: 2px solid #18181b;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #55FF55;
+    }
+  </style>
+</head>
+<body class="font-mono antialiased min-h-screen pb-14">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-200">
+    <div class="mc-panel px-4 py-3 flex items-center gap-3 border-emeraldBright">
+      <span class="text-emeraldBright text-lg">★</span>
+      <span id="toast-message" class="text-xs sm:text-sm font-semibold text-white">Action completed!</span>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (Replaces native confirm()) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-center justify-center p-4">
+    <div class="mc-panel max-w-md w-full p-6 space-y-5">
+      <div class="flex items-center gap-3 text-goldAccent">
+        <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+        </svg>
+        <h3 id="modal-title" class="font-pixel text-sm text-goldAccent leading-relaxed">RESET RUN?</h3>
+      </div>
+      <p id="modal-body" class="text-sm text-zinc-300 leading-relaxed">
+        Are you sure you want to uncheck all objectives and reset your checklist progress?
+      </p>
+      <div class="flex flex-wrap justify-end gap-3 pt-2">
+        <button id="modal-cancel" class="mc-btn mc-btn-gray px-4 py-2 text-xs font-pixel">CANCEL</button>
+        <button id="modal-confirm" class="mc-btn mc-btn-red px-4 py-2 text-xs font-pixel">CONFIRM</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Wrapper -->
+  <div class="max-w-4xl mx-auto px-4 pt-6 sm:pt-10 space-y-6">
+
+    <!-- Header & Speedrun Timer Card -->
+    <header class="mc-panel p-5 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        
+        <!-- Title & Subtitle -->
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-2 bg-zinc-900/90 border border-zinc-700 px-2.5 py-1 text-[10px] font-pixel text-goldAccent">
+            <span>⚡ ANY% GLITCHLESS ROUTE</span>
+          </div>
+          <h1 class="font-pixel text-lg sm:text-2xl text-emeraldBright pixel-shadow leading-snug">
+            MINECRAFT FAST RUN
+          </h1>
+          <p class="text-xs sm:text-sm text-zinc-400">
+            Interactive speedrun splits & fast-game progression tracker.
+          </p>
+        </div>
+
+        <!-- Live Speedrun Stopwatch -->
+        <div class="mc-subpanel p-4 flex flex-col items-center sm:items-end justify-center min-w-[260px]">
+          <div class="text-[10px] font-pixel text-zinc-400 mb-1 tracking-wider">RUN TIMER</div>
+          <div id="timer-display" class="font-pixel text-2xl sm:text-3xl text-emeraldBright pixel-shadow tracking-tight my-1">
+            00:00<span class="text-base sm:text-lg text-zinc-400">.00</span>
+          </div>
+          <div class="flex items-center gap-2 mt-2 w-full sm:w-auto justify-center">
+            <button id="btn-start" onclick="startTimer()" class="mc-btn mc-btn-green px-3 py-2 text-[10px] font-pixel flex-1 sm:flex-initial">
+              ▶ START
+            </button>
+            <button id="btn-pause" onclick="pauseTimer()" class="mc-btn mc-btn-gold px-3 py-2 text-[10px] font-pixel flex-1 sm:flex-initial hidden">
+              ❚❚ PAUSE
+            </button>
+            <button id="btn-reset-timer" onclick="resetTimer()" class="mc-btn mc-btn-gray px-3 py-2 text-[10px] font-pixel flex-1 sm:flex-initial">
+              ↺ RESET
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- XP Progress Bar Section -->
+      <div class="mt-6 pt-5 border-t-2 border-zinc-800 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-pixel text-[11px] text-zinc-200">
+            PROGRESS: <span id="stats-count" class="text-emeraldBright">0 / 0</span> OBJECTIVES
+          </span>
+          <span id="stats-percent" class="font-pixel text-xs text-emeraldBright pixel-shadow">
+            0%
+          </span>
+        </div>
+        <div class="xp-bar-container h-5 w-full rounded-none">
+          <div id="xp-fill" class="xp-bar-fill h-full w-0"></div>
+          <div class="xp-segments absolute inset-0 pointer-events-none"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Action Toolbar: Add Custom Objective, Reset Checklist, Copy HTML -->
+    <section class="mc-panel p-4 sm:p-5 space-y-4">
+      <form id="add-task-form" class="flex flex-col sm:flex-row gap-3">
+        <select id="phase-select" aria-label="Select Phase" class="mc-subpanel px-3 py-2.5 text-xs sm:text-sm text-zinc-200 focus:outline-none focus:border-emeraldBright">
+          <option value="phase-1">Phase 1: Overworld</option>
+          <option value="phase-2">Phase 2: Nether & Bastion</option>
+          <option value="phase-3">Phase 3: Fortress & Rods</option>
+          <option value="phase-4">Phase 4: Stronghold</option>
+          <option value="phase-5">Phase 5: Dragon Fight</option>
+        </select>
+        <input 
+          type="text" 
+          id="custom-task-input" 
+          placeholder="Add custom fast-run objective (e.g., Craft 5 beds)..." 
+          required
+          class="mc-subpanel flex-1 px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-emeraldBright"
+        />
+        <button type="submit" class="mc-btn mc-btn-green px-4 py-2.5 text-xs font-pixel shrink-0">
+          + ADD GOAL
+        </button>
+      </form>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-zinc-700/70">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="expandAllPhases(true)" class="mc-btn mc-btn-gray px-3 py-1.5 text-[10px] font-pixel">
+            EXPAND ALL
+          </button>
+          <button onclick="expandAllPhases(false)" class="mc-btn mc-btn-gray px-3 py-1.5 text-[10px] font-pixel">
+            COLLAPSE ALL
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="copySourceHTML()" class="mc-btn mc-btn-gold px-3 py-1.5 text-[10px] font-pixel" title="Copy raw HTML code to clipboard">
+            📋 COPY HTML
+          </button>
+          <button onclick="promptResetChecklist()" class="mc-btn mc-btn-red px-3 py-1.5 text-[10px] font-pixel">
+            ✖ RESET CHECKLIST
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Speedrun Phases Container -->
+    <main id="phases-container" class="space-y-5">
+      <!-- Phases dynamically rendered here -->
+    </main>
+
+    <!-- Footer Tips -->
+    <footer class="text-center text-xs text-zinc-500 pt-2">
+      <p>Progress is automatically saved to your browser's local storage. Good luck on your sub-15 run!</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT DATA STRUCTURE (Speedrun Phases & Objectives)
+    // =========================================================================
+    const DEFAULT_PHASES = [
+      {
+        id: 'phase-1',
+        title: 'Phase 1: Overworld Start',
+        timeTarget: '0:00 - 3:00',
+        badgeColor: 'text-emeraldBright',
+        collapsed: false,
+        tasks: [
+          { id: 'p1-t1', text: 'Punch 3–4 logs & craft crafting table + wooden pickaxe', completed: false, custom: false },
+          { id: 'p1-t2', text: 'Mine 14–16 cobblestone (stone axe, pickaxe, furnace)', completed: false, custom: false },
+          { id: 'p1-t3', text: 'Gather food (kill animals / grab hay bales from village)', completed: false, custom: false },
+          { id: 'p1-t4', text: 'Find iron (village golem, shipwreck, or buried treasure) -> craft iron pickaxe, bucket, flint & steel', completed: false, custom: false }
+        ]
+      },
+      {
+        id: 'phase-2',
+        title: 'Phase 2: Nether Entry & Bastion',
+        timeTarget: '3:00 - 8:00',
+        badgeColor: 'text-goldAccent',
+        collapsed: false,
+        tasks: [
+          { id: 'p2-t1', text: 'Build Nether portal (lava pool bucket method or ruined portal)', completed: false, custom: false },
+          { id: 'p2-t2', text: 'Locate Bastion Remnant & secure gold blocks/ingots', completed: false, custom: false },
+          { id: 'p2-t3', text: 'Barter with Piglins for 12+ Ender Pearls & Fire Resistance potions', completed: false, custom: false },
+          { id: 'p2-t4', text: 'Gather obsidian & crying obsidian for return portal / respawn anchor', completed: false, custom: false }
+        ]
+      },
+      {
+        id: 'phase-3',
+        title: 'Phase 3: Nether Fortress & Blaze Rods',
+        timeTarget: '8:00 - 12:00',
+        badgeColor: 'text-orange-400',
+        collapsed: false,
+        tasks: [
+          { id: 'p3-t1', text: 'Locate Nether Fortress', completed: false, custom: false },
+          { id: 'p3-t2', text: 'Collect 6–7 Blaze Rods', completed: false, custom: false },
+          { id: 'p3-t3', text: 'Craft Blaze Powder & combine with Ender Pearls for 12+ Eyes of Ender', completed: false, custom: false }
+        ]
+      },
+      {
+        id: 'phase-4',
+        title: 'Phase 4: Stronghold & End Portal',
+        timeTarget: '12:00 - 15:00',
+        badgeColor: 'text-cyan-400',
+        collapsed: false,
+        tasks: [
+          { id: 'p4-t1', text: 'Exit Nether & triangulate Stronghold using Eyes of Ender', completed: false, custom: false },
+          { id: 'p4-t2', text: 'Dig down to Stronghold & find the End Portal room', completed: false, custom: false },
+          { id: 'p4-t3', text: 'Fill portal frames & jump into The End', completed: false, custom: false }
+        ]
+      },
+      {
+        id: 'phase-5',
+        title: 'Phase 5: Dragon Fight',
+        timeTarget: '15:00+',
+        badgeColor: 'text-purple-400',
+        collapsed: false,
+        tasks: [
+          { id: 'p5-t1', text: 'Destroy End Crystals (bow/snowballs or pillar up)', completed: false, custom: false },
+          { id: 'p5-t2', text: 'Wait for Dragon perch & one-cycle with Beds or melee attacks', completed: false, custom: false },
+          { id: 'p5-t3', text: 'Enter the exit portal & finish the run!', completed: false, custom: false }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'mc_speedrun_checklist_v1';
+    let phasesData = [];
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT & LOCAL STORAGE
+    // =========================================================================
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          phasesData = JSON.parse(saved);
+        } else {
+          phasesData = JSON.parse(JSON.stringify(DEFAULT_PHASES));
+        }
+      } catch (err) {
+        console.error('Failed to load state from localStorage:', err);
+        phasesData = JSON.parse(JSON.stringify(DEFAULT_PHASES));
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(phasesData));
+      } catch (err) {
+        console.error('Failed to save state:', err);
+      }
+    }
+
+    // =========================================================================
+    // 3. RENDERING & UI UPDATES
+    // =========================================================================
+    function renderChecklist() {
+      const container = document.getElementById('phases-container');
+      container.innerHTML = '';
+
+      let totalTasks = 0;
+      let completedTasks = 0;
+
+      phasesData.forEach((phase) => {
+        const phaseCompletedCount = phase.tasks.filter(t => t.completed).length;
+        const phaseTotalCount = phase.tasks.length;
+        const isPhaseComplete = phaseTotalCount > 0 && phaseCompletedCount === phaseTotalCount;
+
+        totalTasks += phaseTotalCount;
+        completedTasks += phaseCompletedCount;
+
+        const phaseCard = document.createElement('section');
+        phaseCard.className = `mc-panel transition-all duration-200 ${isPhaseComplete ? 'border-emeraldDark' : ''}`;
+
+        // Header bar (clickable to collapse/expand)
+        const headerHTML = `
+          <div 
+            onclick="togglePhaseCollapse('${phase.id}')" 
+            class="p-4 sm:px-5 sm:py-4 flex flex-wrap items-center justify-between gap-3 cursor-pointer hover:bg-zinc-800/40 select-none border-b-2 ${phase.collapsed ? 'border-transparent' : 'border-zinc-800'}"
+          >
+            <div class="flex items-center gap-3">
+              <span class="font-pixel text-xs text-zinc-400 transition-transform duration-200 ${phase.collapsed ? '-rotate-90' : 'rotate-0'}">
+                ▼
+              </span>
+              <div>
+                <h2 class="font-pixel text-xs sm:text-sm ${isPhaseComplete ? 'text-emeraldBright' : 'text-white'} pixel-shadow leading-relaxed">
+                  ${escapeHTML(phase.title)}
+                </h2>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 ml-auto sm:ml-0">
+              <span class="mc-subpanel px-2.5 py-1 text-[10px] font-pixel ${phase.badgeColor}">
+                ⏱ ${escapeHTML(phase.timeTarget)}
+              </span>
+              <span class="mc-subpanel px-2.5 py-1 text-[10px] font-pixel ${isPhaseComplete ? 'text-emeraldBright' : 'text-zinc-300'}">
+                ${phaseCompletedCount}/${phaseTotalCount}
+              </span>
+            </div>
+          </div>
+        `;
+
+        // Tasks List
+        let tasksHTML = '';
+        if (!phase.collapsed) {
+          const items = phase.tasks.map((task) => {
+            return `
+              <li class="group flex items-start justify-between gap-3 p-3 rounded-none transition-colors ${
+                task.completed 
+                  ? 'bg-emeraldDark/20 border border-emeraldDark/60' 
+                  : 'bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700'
+              }">
+                <label class="flex items-start gap-3.5 cursor-pointer flex-1 select-none">
+                  <input 
+                    type="checkbox" 
+                    class="mc-checkbox mt-0.5" 
+                    ${task.completed ? 'checked' : ''} 
+                    onchange="toggleTask('${phase.id}', '${task.id}')"
+                  />
+                  <span class="text-xs sm:text-sm leading-relaxed transition-all ${
+                    task.completed 
+                      ? 'line-through text-emeraldBright font-semibold' 
+                      : 'text-zinc-200'
+                  }">
+                    ${escapeHTML(task.text)}
+                    ${task.custom ? '<span class="ml-2 text-[10px] font-pixel text-goldAccent">[CUSTOM]</span>' : ''}
+                  </span>
+                </label>
+                ${
+                  task.custom
+                    ? `<button 
+                        onclick="deleteCustomTask('${phase.id}', '${task.id}')" 
+                        title="Remove custom objective"
+                        class="text-zinc-500 hover:text-redstone text-xs font-pixel px-2 py-1 transition-colors"
+                      >✖</button>`
+                    : ''
+                }
+              </li>
+            `;
+          }).join('');
+
+          tasksHTML = `
+            <ul class="p-4 sm:p-5 space-y-2.5">
+              ${items.length > 0 ? items : '<li class="text-xs text-zinc-500 italic">No objectives in this phase.</li>'}
+            </ul>
+          `;
+        }
+
+        phaseCard.innerHTML = headerHTML + tasksHTML;
+        container.appendChild(phaseCard);
+      });
+
+      updateProgressStats(completedTasks, totalTasks);
+    }
+
+    function updateProgressStats(completed, total) {
+      const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+      document.getElementById('stats-count').textContent = `${completed} / ${total}`;
+      document.getElementById('stats-percent').textContent = `${percent}%`;
+      document.getElementById('xp-fill').style.width = `${percent}%`;
+
+      if (total > 0 && completed === total) {
+        showToast('GG! All Speedrun Objectives Completed!');
+      }
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE CHECKLIST ACTIONS
+    // =========================================================================
+    function toggleTask(phaseId, taskId) {
+      const phase = phasesData.find(p => p.id === phaseId);
+      if (!phase) return;
+      const task = phase.tasks.find(t => t.id === taskId);
+      if (!task) return;
+
+      task.completed = !task.completed;
+      saveState();
+      renderChecklist();
+    }
+
+    function togglePhaseCollapse(phaseId) {
+      const phase = phasesData.find(p => p.id === phaseId);
+      if (!phase) return;
+      phase.collapsed = !phase.collapsed;
+      saveState();
+      renderChecklist();
+    }
+
+    function expandAllPhases(expand) {
+      phasesData.forEach(p => p.collapsed = !expand);
+      saveState();
+      renderChecklist();
+    }
+
+    // Add Custom Task
+    document.getElementById('add-task-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const phaseId = document.getElementById('phase-select').value;
+      const input = document.getElementById('custom-task-input');
+      const text = input.value.trim();
+
+      if (!text) return;
+
+      const phase = phasesData.find(p => p.id === phaseId);
+      if (phase) {
+        phase.tasks.push({
+          id: 'custom-' + Date.now(),
+          text: text,
+          completed: false,
+          custom: true
+        });
+        phase.collapsed = false;
+        saveState();
+        renderChecklist();
+        input.value = '';
+        showToast('Custom objective added!');
+      }
+    });
+
+    function deleteCustomTask(phaseId, taskId) {
+      const phase = phasesData.find(p => p.id === phaseId);
+      if (!phase) return;
+      phase.tasks = phase.tasks.filter(t => t.id !== taskId);
+      saveState();
+      renderChecklist();
+      showToast('Custom objective removed.');
+    }
+
+    // Reset Checklist with Custom Confirmation Modal
+    function promptResetChecklist() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+
+      document.getElementById('modal-cancel').onclick = () => {
+        modal.classList.add('hidden');
+      };
+
+      document.getElementById('modal-confirm').onclick = () => {
+        phasesData.forEach(phase => {
+          phase.tasks.forEach(task => {
+            task.completed = false;
+          });
+        });
+        saveState();
+        renderChecklist();
+        modal.classList.add('hidden');
+        showToast('Checklist reset for a fresh run!');
+      };
+    }
+
+    // Copy Raw HTML Code to Clipboard
+    function copySourceHTML() {
+      const fullHTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = fullHTML;
+      tempTextArea.style.position = 'fixed';
+      tempTextArea.style.left = '-9999px';
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast('Full HTML code copied to clipboard!');
+      } catch (err) {
+        console.error('Copy failed:', err);
+        showToast('Could not copy HTML.');
+      } finally {
+        document.body.removeChild(tempTextArea);
+      }
+    }
+
+    // =========================================================================
+    // 5. SPEEDRUN STOPWATCH TIMER (MM:SS.ms)
+    // =========================================================================
+    let timerInterval = null;
+    let startTime = 0;
+    let elapsedTime = 0;
+    let isRunning = false;
+
+    function formatTime(ms) {
+      const totalSeconds = Math.floor(ms / 1000);
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      const centiseconds = Math.floor((ms % 1000) / 10);
+
+      const mm = String(minutes).padStart(2, '0');
+      const ss = String(seconds).padStart(2, '0');
+      const cs = String(centiseconds).padStart(2, '0');
+
+      return `${mm}:${ss}<span class="text-base sm:text-lg text-zinc-400">.${cs}</span>`;
+    }
+
+    function updateTimerDisplay() {
+      const currentElapsed = isRunning ? (Date.now() - startTime + elapsedTime) : elapsedTime;
+      document.getElementById('timer-display').innerHTML = formatTime(currentElapsed);
+    }
+
+    function startTimer() {
+      if (isRunning) return;
+      isRunning = true;
+      startTime = Date.now();
+      timerInterval = setInterval(updateTimerDisplay, 31);
+
+      document.getElementById('btn-start').classList.add('hidden');
+      document.getElementById('btn-pause').classList.remove('hidden');
+    }
+
+    function pauseTimer() {
+      if (!isRunning) return;
+      isRunning = false;
+      elapsedTime += Date.now() - startTime;
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+
+      document.getElementById('btn-pause').classList.add('hidden');
+      document.getElementById('btn-start').classList.remove('hidden');
+      document.getElementById('btn-start').textContent = '▶ RESUME';
+    }
+
+    function resetTimer() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      elapsedTime = 0;
+      startTime = 0;
+      updateTimerDisplay();
+
+      document.getElementById('btn-pause').classList.add('hidden');
+      document.getElementById('btn-start').classList.remove('hidden');
+      document.getElementById('btn-start').textContent = '▶ START';
+    }
+
+    // =========================================================================
+    // 6. UTILITIES
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = msg;
+      toast.classList.remove('hidden');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    function escapeHTML(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderChecklist();
+      updateTimerDisplay();
+    });
+  </script>
+</body>
+</html>
